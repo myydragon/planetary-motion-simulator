@@ -1,7 +1,7 @@
 program solar_system
   implicit none
   real :: a, b, time, step
-  integer :: num, i, steps
+  integer :: num, i, steps, checkup
   real, allocatable :: objects(:,:)
   
   ! number
@@ -18,6 +18,9 @@ program solar_system
   read (*,*) time, steps
   step = time/steps
   print *, time, steps, step
+  
+  read (*,*) checkup
+  print *, checkup
   
   ! going through the lines of the file for the object's properties and assigns them to the array
   do i=1,num
