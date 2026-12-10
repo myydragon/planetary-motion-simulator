@@ -4,29 +4,21 @@ module newton_forces
   contains
     function nf(num, objects) result(forces)
       real(selected_real_kind(20,100)) :: objects(num,7), forces(num,3)
-      integer(16) :: i, j, num
+      integer(16) :: i, j, k, num
       
       forces = 0.0
       
       do i=1,num ! the planet we're observing
-        do j=1,num ! the planet whose 
+        do j=1,num ! the planet with it interacts
           if (i==j) then ! if it's the same planet, skip
           else
-            if (objects(i,2)-objects(j,2) == 0) then 
-              forces(i,1) = 0
-            else
-              forces(i,1) = forces(i,1) + g*objects(i,1)*objects(j,1)/(objects(i,2)-objects(j,2))**2
-            end if
-            if (objects(i,3)-objects(j,3) == 0) then 
-              forces(i,2) = 0
-            else
-              forces(i,2) = forces(i,2) + g*objects(i,1)*objects(j,1)/(objects(i,3)-objects(j,3))**2
-            end if
-            if (objects(i,4)-objects(j,4) == 0) then 
-              forces(i,3) = 0
-            else
-              forces(i,3) = forces(i,3) + g*objects(i,1)*objects(j,1)/(objects(i,4)-objects(j,4))**2
-            end if
+            do k=1,3 ! going through all the coordinates
+              if (objects(i,k+1)-objects(j,k+1) == 0) then ! if they're on the same level on a coordinate, that component of the force is zero; the first column has the mass so k+1
+              forces(i,k) = 0
+              else ! otherwise, newton's law of gravitation
+              forces(i,k) = forces(i,k) + g*objects(i,1)*objects(j,1)/(objects(i,k+1)-objects(j,k+1))**2
+              end if
+            end do
           end if
         end do
       end do
