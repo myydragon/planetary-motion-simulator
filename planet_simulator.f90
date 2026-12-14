@@ -39,7 +39,9 @@ program solar_system
     objects(i,3) = objects(i,3)*10.0**9
   end do
   print *, objects
+  print *, "sun:"
   print *, objects(1,:)
+  print *, "earth:"
   print *, objects(2,:)
   
   
@@ -48,16 +50,22 @@ program solar_system
   
   ! the forces the objects cause on each other
   
+  print *, "forces here"
   forces = nf(num, objects)
   print *
+  print *, "sun forces"
   print *, forces(1,:)
+  print *, "earth forces"
   print *, forces(2,:)
+  print *, "mars forces"
+  print *, forces(3,:)
   
   
   
   
   ! the accelerations
   
+  print *, "accelerations here"
   accelerations = a(num, objects, forces)
   print *
   print *, accelerations(1,:)
@@ -70,7 +78,7 @@ program solar_system
   
   
   objects = next(num,objects,step)
-  print *, objects
+  !print *, objects
   
   
   
