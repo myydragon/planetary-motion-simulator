@@ -3,23 +3,23 @@ module newton_forces
   implicit none
   contains
     function nf(num, objects) result(forces)
-      real(selected_real_kind(20,100)) :: objects(num,7), forces(num,3)
+      real(selected_real_kind(20,100)) :: objects(num,7), forces(num,3), r, next(num,3), x
       integer(16) :: i, j, k, num
       
       forces = 0.0
       
       do i=1,num ! the planet we're observing
         do j=1,num ! the planet with it interacts
+        
           if (i==j) then ! if it's the same planet, skip
           else
-            do k=1,3 ! going through all the coordinates
-              if (objects(i,k+1)-objects(j,k+1) == 0) then ! if they're on the same level on a coordinate, that component of the force is zero; the first column has the mass so k+1
-              forces(i,k) = 0
-              else ! otherwise, newton's law of gravitation
-              forces(i,k) = forces(i,k) + g*objects(i,1)*objects(j,1)/(objects(i,k+1)-objects(j,k+1))**2
-              end if
+            r = sqrt((sum(objects(j,2:4)-objects(i,2:4))**2))
+            do k=1,3
+              x = (objects(j,k+1) - objects(i,k+1))
+              forces(i,k) = forces(i,k) + g*objects(i,1)*objects(j,1) / (r)**(3/2) * x
             end do
           end if
+          
         end do
       end do
       
