@@ -12,6 +12,10 @@ program solar_system
   ! checkup, how often to write
   ! mass, x, y, z, vx, vy, vz
   
+  ! the terminal commands
+  ! gfortran forces_mod.f90 acceleration_mod.f90 verlet_mod.f90 planet_simulator.f90
+  ! ./a.out < planets.txt
+  
   
   ! reading the number of objects and allocating the array holding their information accordingly
   read (*,*) num
@@ -19,9 +23,9 @@ program solar_system
   allocate(forces(num,3))
   allocate(accelerations(num,3))
   
-  ! reading the total length of the simulation and the number of steps, assigning them and calculating the size of each step
-  read (*,*) time, steps
-  step = time/steps
+  ! reading the length of a step (in days) and the number of steps, assigning them and calculating the total length
+  read (*,*) step, steps
+  time = step * steps
   
   ! reading how often to print how the code is doing
   read (*,*) checkup, returns
@@ -34,32 +38,28 @@ program solar_system
     objects(i,2) = objects(i,2)*10.0**9
     objects(i,3) = objects(i,3)*10.0**9
   end do
-  
-  ! the forces the objects cause on each other
-  !forces = nf(num, objects)
-  
-  ! the accelerations
-  !accelerations = a(num, objects, forces)
     
   ! the algorithm
   
   ! open the file for the output
   open(unit=1, file='output.csv')
+  !write(1,*) num
   
   written = 0
+  
   
   do i=1,steps
     dt = step * i
     objects = next(num, objects, step)
     if (mod(i,returns) == 0) then
-      write(1,*) objects
+      write(1,'(*((f40.8),:,","))') [((objects(j,k),k=2,4),j=1,num)]
       written = written + 1
     end if
     if (mod(i, checkup) == 0) then
       print '(a,i0)', "The number of objects is ", num
       print '(a,f0.0,a,i0,a)', "The time is now ", dt, " and it has been ", i, " steps since the beginning"
       print '(i0,a)', written, ' iteration steps have been written into the file'
-      print '(3f20.4)', [((objects(j,k),k=2,4),j=1,num)]
+      print '(3f40.0)', [((objects(j,k),k=2,4),j=1,num)]
     end if
   end do
   
