@@ -1,10 +1,10 @@
 module newton_forces
-  use constants
   implicit none
   contains
     function nf(num, objects) result(forces)
       real(selected_real_kind(20,100)) :: objects(num,7), forces(num,3), r, next(num,3), x
       integer(16) :: i, j, k, num
+      real(selected_real_kind(20,100)), parameter :: g=6.6743*10.0**(-11) !m^3*kg^(-1)*s^(-2)
       
       forces = 0.0
       
