@@ -35,8 +35,8 @@ program solar_system
   do i=1,num
     read (*,*) objects(i,1),objects(i,2),objects(i,3),objects(i,4),objects(i,5),objects(i,6),objects(i,7)
     objects(i,1) = objects(i,1)*10.0**24
-    objects(i,2) = objects(i,2)*10.0**9
-    objects(i,3) = objects(i,3)*10.0**9
+    objects(i,2) = objects(i,2)*10.0**6
+    objects(i,3) = objects(i,3)*10.0**6
   end do
     
   ! the algorithm
