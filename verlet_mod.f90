@@ -3,11 +3,12 @@ module verlet
   use acceleration
   implicit none
   contains
-  function next(num, old, dt) result(new)
-    real((selected_real_kind(20,100))) :: dt, old(num,7), new(num,7), forces_old(num,3)
+  function next(num, old, t) result(new)
+    real((selected_real_kind(20,100))) :: t, dt, old(num,7), new(num,7), forces_old(num,3)
     real((selected_real_kind(20,100))) :: forces_new(num,3), accelerations_old(num,3), accelerations_new(num,3)
     integer(16) :: num
     
+    dt = t * 24 * 60 * 60 ! converting from days to seconds
     forces_old = nf(num, old)
     accelerations_old = a(num, old, forces_old)
     
@@ -22,7 +23,7 @@ module verlet
     accelerations_new = a(num, new, forces_new)
     
     ! the new velocities
-    new(:,5:7) = old(:,5:7) + 1/2*(accelerations_old(:,1:3) + accelerations_new(:,1:3))*dt
+    new(:,5:7) = old(:,5:7) + 1.0/2*(accelerations_old(:,1:3) + accelerations_new(:,1:3))*dt
     
     
   end function next
