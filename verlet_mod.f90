@@ -15,8 +15,8 @@ module verlet
     ! the masses stay the same
     new(:,1) = old(:,1)
     
-    ! the new values of the positions
-    new(:,2:4) = old(:,2:4) + old(:,5:7)*dt + 1/2*accelerations_old(:,1:3)*dt**2
+    ! the new positions
+    new(:,2:4) = old(:,2:4) + old(:,5:7)*dt + 1.0/2*accelerations_old(:,1:3)*dt**2
     
     ! the forces and accelerations of the new positions
     forces_new = nf(num, new)
