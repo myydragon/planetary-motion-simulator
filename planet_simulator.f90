@@ -10,14 +10,6 @@ program solar_system
   character(20), allocatable :: names(:,:)
   character(200) :: line, inputfile, outputfile
   
-  ! number
-  ! length of step, number of steps
-  ! checkup, how often to write
-  ! name, mass, x, y, z, vx, vy, vz
-  
-  ! the terminal commands
-  ! gfortran forces_mod.f90 acceleration_mod.f90 verlet_mod.f90 planet_simulator.f90
-  ! ./a.out planets.txt
   
   ! get the input file's name
   call get_command_argument(1,inputfile)
@@ -73,8 +65,8 @@ program solar_system
   
   ! the algorithm
   
-  outputfile = 'output.csv'
-  !call get_command_argument(2,outputfile) ! remove the comment if you want to give the output file's name as input
+  !outputfile = 'output.csv'
+  call get_command_argument(2,outputfile) ! remove the comment if you want to give the output file's name as input
   
   ! open the file for the output
   open(unit=1, file=outputfile, iostat=ios)
