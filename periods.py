@@ -8,7 +8,7 @@ periods = np.zeros(steps)
 
 for i in range(1,steps+1):
     numbers = pd.read_csv("output%d.csv"%i, sep=",")
-    stuff = numbers.to_numpy()[:,4]
+    stuff = numbers.to_numpy()[:,4] - numbers.to_numpy()[:,1]
     index = np.where((stuff[1:] < 0) & (stuff[:-1] > 0))[0] + 1
     correction = np.abs(stuff[index]) / np.abs(stuff[index] - stuff[index-1])
     periods[i-1] = i * (index + 1 - correction)
