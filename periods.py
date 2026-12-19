@@ -13,15 +13,11 @@ for i in range(1,steps+1):
     correction = np.abs(stuff[index]) / np.abs(stuff[index] - stuff[index-1])
     periods[i-1] = i * (index + 1 - correction)
 
-"""
-numbers = pd.read_csv("output.csv", sep=",")
-stuff = numbers.to_numpy() # change the input into a numpy array
-numg = int(numbers.shape[1]) # the number of columns
-num = int(numg/3) # the number of objects; divided by three because three coordinates per object
-names = numbers.columns.values # the names of the objects (times three) in an array
-"""
 fig1 = plt.figure()
 steprange = np.arange(1, steps+1)
-plt.plot(steprange, periods)
-plt.plot(steprange, 4332.59*np.ones_like(steprange))
+plt.plot(steprange, periods, label="simulation's period")
+plt.plot(steprange, 4332.59*np.ones_like(steprange),label="actual period")
+plt.xlabel("step (days)")
+plt.ylabel("period (days)")
+plt.legend()
 plt.show()
